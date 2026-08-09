@@ -1,0 +1,7 @@
+Ho confrontato le varianti prima/dopo il filtro di qualità (QUAL<20). Il risultato è stato che le varianti totali chiamate (tramite bcftools call) sono risultate essere 92. Di questi 92 candidati iniziali solo 9 varianti hanno superato il filtro di qualità.
+
+La visualizzazione in IGV mostra che le varianti non sono distribuite casualmente lungo il cromosoma 4, ma raggruppate in due cluster: uno di 2 varianti tra le posizioni 354.967-354.968 e uno di 7 varianti tra le posizioni 1.239.954-1.240.283.
+
+Le 7 varianti del cluster più numeroso (posizioni 1.239.954–1.240.283) cadono all'interno del gene Cadps. Per ciascuna variante, la base alternativa è presente in modo consistente nella maggior parte delle read che coprono quella posizione, non in singole read isolate (un elemento a supporto dell'affidabilità delle varianti chiamate).
+
+Le 2 varianti in posizioni 354.967-354.968 sono direttamente adiacenti. Non sono state approfondite visivamente in questo progetto ma sono incluse nel conteggio complessivo. La loro adiacenza potrebbe suggerire non due mutazioni indipendenti, ma un singolo evento di variazione strutturale locale. 

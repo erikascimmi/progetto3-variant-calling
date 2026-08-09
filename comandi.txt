@@ -1,0 +1,23 @@
+# Progetto 3 — Comandi utilizzati
+
+## Preparazione indice del genoma (samtools)
+samtools faidx genoma/Drosophila_melanogaster.BDGP6.54.dna.primary_assembly.4.fa
+
+## Generazione pileup e chiamata varianti (bcftools)
+bcftools mpileup -f genoma/Drosophila_melanogaster.BDGP6.54.dna.primary_assembly.4.fa dati/allineamento_ordinato.bam | bcftools call -mv -Oz -o risultati/varianti.vcf.gz
+
+## Indicizzazione VCF
+bcftools index risultati/varianti.vcf.gz
+
+## Conteggio varianti totali
+bcftools view -H risultati/varianti.vcf.gz | wc -l
+
+## Filtro di qualità (QUAL<20)
+bcftools filter -e 'QUAL<20' risultati/varianti.vcf.gz -Oz -o risultati/varianti_filtrate.vcf.gz
+bcftools index risultati/varianti_filtrate.vcf.gz
+
+## Conteggio varianti dopo il filtro
+bcftools view -H risultati/varianti_filtrate.vcf.gz | wc -l
+
+## Elenco posizioni delle varianti filtrate
+bcftools query -f '%CHROM\t%POS\t%REF\t%ALT\n' risultati/varianti_filtrate.vcf.gz
